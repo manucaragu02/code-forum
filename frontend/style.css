@@ -1,0 +1,370 @@
+/* ─── Google Fonts ────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design Tokens ───────────────────────────────────────────── */
+:root {
+    --bg-base: #0d0f14;
+    --bg-surface: #13161d;
+    --bg-card: #1a1e28;
+    --bg-glass: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.07);
+    --accent: #6c63ff;
+    --accent-hover: #7d75ff;
+    --accent-glow: rgba(108, 99, 255, 0.25);
+    --danger: #ff4f6e;
+    --success: #00d4a4;
+    --text-primary: #e8eaf0;
+    --text-secondary: #7a7f94;
+    --text-muted: #4a4f62;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, .45);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+    --transition: 0.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ─── Reset / Base ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* subtle grid pattern overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(108, 99, 255, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, .03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+main,
+nav {
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Navbar ──────────────────────────────────────────────────── */
+.navbar {
+    background: rgba(13, 15, 20, 0.85) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 25px 0;
+    box-shadow: none;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa, #6c63ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────── */
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent-glow);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+}
+
+.btn-outline-light {
+    border-color: var(--border);
+    color: var(--text-secondary);
+}
+
+.btn-outline-light:hover {
+    background: var(--bg-glass);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-outline-danger {
+    border-color: rgba(255, 79, 110, .3);
+    color: var(--danger);
+    border-radius: var(--radius-sm);
+    font-size: .72rem;
+    padding: 3px 10px;
+}
+
+.btn-outline-danger:hover {
+    background: rgba(255, 79, 110, .12);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+/* ─── Cards ───────────────────────────────────────────────────── */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    color: var(--text-primary);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* ─── Post Box ────────────────────────────────────────────────── */
+#post-box .card {
+    background: linear-gradient(145deg, #1e2235, #161926);
+    border-color: rgba(108, 99, 255, .25);
+}
+
+#post-box .card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+}
+
+#post-box .card-title {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+
+/* ─── Form Controls ───────────────────────────────────────────── */
+.form-control,
+textarea.form-control {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: .9rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* ─── Section Header ──────────────────────────────────────────── */
+h4.mb-3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ─── Message Cards ───────────────────────────────────────────── */
+.message-card {
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 12px;
+    animation: slideIn .3s ease both;
+}
+
+.message-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+    border-color: rgba(108, 99, 255, .2);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-card .card-text {
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.message-meta {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.message-meta strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ─── Char counter ────────────────────────────────────────────── */
+#char-count {
+    color: var(--text-muted);
+    font-size: .8rem;
+}
+
+/* ─── Modals ──────────────────────────────────────────────────── */
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .7);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+}
+
+.modal-body {
+    padding: 20px 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+}
+
+.modal-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.btn-close {
+    filter: invert(1) brightness(.6);
+}
+
+.btn-close:hover {
+    filter: invert(1) brightness(1);
+}
+
+/* ─── Alerts ──────────────────────────────────────────────────── */
+.alert-danger {
+    background: rgba(255, 79, 110, .12);
+    border: 1px solid rgba(255, 79, 110, .3);
+    color: #ff8fa0;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+}
+
+.alert-success {
+    background: rgba(0, 212, 164, .1);
+    border: 1px solid rgba(0, 212, 164, .3);
+    color: var(--success);
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+}
+
+/* ─── Form Labels ─────────────────────────────────────────────── */
+.form-label {
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+.hero-banner {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 40px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #1a1e28, #161926);
+    border: 1px solid var(--border);
+}
+
+.hero-glow {
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle, rgba(108, 99, 255, 0.15) 0%, transparent 70%);
+    animation: rotateGlow 20s linear infinite;
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #a78bfa, #6c63ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+}
+
+.hero-sub {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}

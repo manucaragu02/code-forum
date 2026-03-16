@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeForum</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                    <text x="16" y="21" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#fff">&lt;/&gt;</text>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#a78bfa"/>
+                            <stop offset="1" stop-color="#6c63ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                CodeForum
+            </a>
+            <div id="nav-auth" class="d-flex gap-2">
+                <!-- Shown when logged out -->
+                <div id="nav-loggedout" class="d-flex gap-2">
+                    <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">Iniciar Sesión</button>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">Registrarse</button>
+                </div>
+                <!-- Shown when logged in -->
+                <div id="nav-loggedin" class="d-none d-flex align-items-center gap-3">
+                    <span class="nav-avatar" id="nav-avatar"></span>
+                    <span class="nav-username-text" id="nav-username"></span>
+                    <button class="btn btn-outline-light btn-sm" id="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner (shown when logged out) -->
+    <div id="hero" class="hero-banner">
+        <div class="hero-glow"></div>
+        <div class="container text-center hero-content">
+            <h1 class="hero-title">CodeForum</h1>
+            <p class="hero-sub">Un espacio para compartir ideas con tu comunidad.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">Registrarse</button>
+                <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="container my-4" style="max-width: 720px;">
+        <!-- Post a message (only if logged in) -->
+        <div id="post-box" class="d-none mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Publicar un mensaje</h5>
+                    <textarea id="message-input" class="form-control mb-2" rows="3"
+                        placeholder="¿Qué tienes en mente? (máx 500 caracteres)" maxlength="500"></textarea>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <small class="text-muted"><span id="char-count">0</span>/500</small>
+                        <button class="btn btn-primary px-4" id="btn-post">Publicar</button>
+                    </div>
+                    <div id="post-error" class="alert alert-danger mt-2 d-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Wall -->
+        <h4 class="mb-3">Muro de Mensajes</h4>
+        <div id="message-wall">
+            <p class="text-muted">Cargando mensajes...</p>
+        </div>
+    </main>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrarse</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="register-error" class="alert alert-danger d-none"></div>
+                    <div id="register-success" class="alert alert-success d-none"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de Usuario</label>
+                        <input type="text" class="form-control" id="reg-username" placeholder="3–30 caracteres">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="reg-password"
+                            placeholder="Al menos 6 caracteres">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="reg-confirm">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary w-100" id="btn-register">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="login-error" class="alert alert-danger d-none"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de Usuario</label>
+                        <input type="text" class="form-control" id="login-username">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="login-password">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary w-100" id="btn-login">Iniciar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

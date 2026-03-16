@@ -1,0 +1,14 @@
+# Evitar que se suban carpetas de dependencias
+node_modules/
+dist/
+.env
+
+# Evitar que se suba la base de datos local (opcional, pero recomendado si quieres que los demás empiecen de cero)
+backend/database.sqlite
+
+# Archivos de sistema y logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
